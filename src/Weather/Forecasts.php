@@ -4,8 +4,8 @@ namespace ErnestDefoe\Homecoming\Weather;
 
 use ErnestDefoe\Homecoming\RateLimit;
 use Flarum\Settings\SettingsRepositoryInterface;
-use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Queue\Queue;
 use Illuminate\Queue\SyncQueue;
 

@@ -2,11 +2,11 @@
 
 namespace ErnestDefoe\Homecoming\Api;
 
+use ErnestDefoe\Homecoming\RateLimit;
 use ErnestDefoe\Homecoming\Weather\Places;
 use Flarum\Http\RequestUtil;
 use Flarum\Locale\LocaleManager;
 use Flarum\Settings\SettingsRepositoryInterface;
-use ErnestDefoe\Homecoming\RateLimit;
 use Illuminate\Support\Arr;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
