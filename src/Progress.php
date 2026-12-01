@@ -30,7 +30,7 @@ class Progress
         if ($this->extensions->isEnabled('ernestdefoe-renown') && class_exists(\ErnestDefoe\Renown\Curve::class)) {
             return $this->renown($user);
         }
-        if ($this->extensions->isEnabled('ernestdefoe-ladder') && class_exists(\Ernestdefoe\Ladder\Ladder::class)) {
+        if ($this->extensions->isEnabled('ernestdefoe-ladder') && class_exists(\ErnestDefoe\Ladder\Ladder::class)) {
             return $this->ladder($user);
         }
         if ($this->extensions->isEnabled('fof-gamification')) {
@@ -68,7 +68,7 @@ class Progress
     /** @return array<string, mixed>|null */
     private function ladder(User $user): ?array
     {
-        $standing = resolve(\Ernestdefoe\Ladder\Ladder::class)->standing($user, $user);
+        $standing = resolve(\ErnestDefoe\Ladder\Ladder::class)->standing($user, $user);
         if (! is_array($standing)) {
             return null;
         }

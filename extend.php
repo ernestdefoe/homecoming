@@ -79,9 +79,9 @@ $extenders[] = (new Extend\Conditional())->whenExtensionEnabled('flarum-gdpr', f
 
 // The blocks only offer the pieces in Page Builder's editor; the client draws them like every other host.
 $extenders[] = (new Extend\Conditional())->whenExtensionEnabled('ernestdefoe-page-builder', fn () => [
-    new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(Widget\WelcomeStripBlock::class),
-    new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(Widget\StatsCardBlock::class),
-    new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(Widget\CompactCardBlock::class),
+    new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(Widget\WelcomeStripBlock::class),
+    new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(Widget\StatsCardBlock::class),
+    new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(Widget\CompactCardBlock::class),
 ]);
 
 return $extenders;

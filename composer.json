@@ -34,6 +34,10 @@
         "php": "^8.3",
         "flarum/core": "^2.0"
     },
+    "conflict": {
+        "ernestdefoe/ladder": "<1.6.2",
+        "ernestdefoe/page-builder": "<3.18.2"
+    },
     "autoload": {
         "psr-4": {
             "ErnestDefoe\\Homecoming\\": "src/"
