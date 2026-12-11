@@ -5,6 +5,7 @@ namespace ErnestDefoe\Homecoming;
 use Flarum\Extension\ExtensionManager;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;
 
 /**
@@ -21,6 +22,8 @@ class Progress
         private readonly ExtensionManager $extensions,
         private readonly ConnectionInterface $db,
         private readonly Cache $cache,
+        // Ladder is optional: its service can only be made once we know it is installed.
+        private readonly Container $container,
     ) {
     }
 
@@ -68,7 +71,7 @@ class Progress
     /** @return array<string, mixed>|null */
     private function ladder(User $user): ?array
     {
-        $standing = resolve(\ErnestDefoe\Ladder\Ladder::class)->standing($user, $user);
+        $standing = $this->container->make(\ErnestDefoe\Ladder\Ladder::class)->standing($user, $user);
         if (! is_array($standing)) {
             return null;
         }
