@@ -16,7 +16,7 @@
 use ErnestDefoe\Homecoming\Api;
 use ErnestDefoe\Homecoming\Dashboard;
 use ErnestDefoe\Homecoming\DefaultTown;
-use ErnestDefoe\Homecoming\Widget;
+use ErnestDefoe\Homecoming\PageBuilderBlocks;
 use Flarum\Discussion\Event\UserRead;
 use Flarum\Extend;
 use Flarum\Post\Event\Posted;
@@ -78,10 +78,7 @@ $extenders[] = (new Extend\Conditional())->whenExtensionEnabled('flarum-gdpr', f
 ]);
 
 // The blocks only offer the pieces in Page Builder's editor; the client draws them like every other host.
-$extenders[] = (new Extend\Conditional())->whenExtensionEnabled('ernestdefoe-page-builder', fn () => [
-    new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(Widget\WelcomeStripBlock::class),
-    new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(Widget\StatsCardBlock::class),
-    new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(Widget\CompactCardBlock::class),
-]);
+// Only a Page Builder with the ErnestDefoe\ extender gets them: an older one gets none instead of a fatal.
+$extenders[] = (new Extend\Conditional())->whenExtensionEnabled('ernestdefoe-page-builder', fn () => PageBuilderBlocks::extenders());
 
 return $extenders;
