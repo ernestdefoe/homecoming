@@ -5,7 +5,7 @@ import Icon from 'flarum/common/components/Icon';
 import Link from 'flarum/common/components/Link';
 import { dashboard } from '../store';
 import { Counts, LocateButton, PillBadge, WeatherLine } from './Bits';
-import { canStart, firstName, greeting, links, pill, startDiscussion, t } from './util';
+import { firstName, greeting, links, pill, StartButton, t } from './util';
 
 /** Greeting, name, rank, unread and notifications, and the two buttons, in one row that wraps on narrow screens. */
 export default class WelcomeStrip extends Component<{ host: string }> {
@@ -37,12 +37,7 @@ export default class WelcomeStrip extends Component<{ host: string }> {
         </div>
         {Counts(d, 'tiles')}
         <div className="Homecoming-actions">
-          {canStart() ? (
-            <button type="button" className="Button Button--primary" onclick={startDiscussion}>
-              <Icon name="fas fa-pen" className="Button-icon" />
-              <span className="Button-label">{t('start_discussion')}</span>
-            </button>
-          ) : null}
+          {StartButton(true)}
           <Link className="Button" href={links.newPosts()}>
             {t('new_posts')}
           </Link>

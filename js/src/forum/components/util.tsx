@@ -1,4 +1,6 @@
 import app from 'flarum/forum/app';
+import Icon from 'flarum/common/components/Icon';
+import type Mithril from 'mithril';
 import type User from 'flarum/common/models/User';
 import type Group from 'flarum/common/models/Group';
 import type { Progress, Stat } from '../store';
@@ -132,6 +134,45 @@ export function startDiscussion(): void {
   app.composer
     .load(() => (flarum as any).reg.asyncModuleImport('flarum/forum/components/DiscussionComposer'), { user: app.session.user })
     .then(() => app.composer.show());
+}
+
+/*
+ * ONE start-discussion control per page (MissGamerz, 2026-12-18). Core's sidebar button
+ * (the header pencil on phones), Bespoke's header-nav copy and Cascade's feed box all
+ * open the same composer, so ours stands down while any of them is visible; with none,
+ * only the first Homecoming piece on the page keeps its button. Decided after the draw,
+ * from what is really shown (a theme that hides core's button with CSS hands the job
+ * back to us), and before the browser paints: Mithril runs these hooks at the end of
+ * the render, so the duplicate never flashes. Mithril never touches `hidden` here.
+ */
+const OTHER_START = '.IndexPage-newDiscussion, .Cascade-composer-trigger';
+
+const shown = (e: Element) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+
+export function syncStartButtons(): void {
+  const ours = document.querySelectorAll<HTMLElement>('.Homecoming-start');
+  if (!ours.length) return;
+  let taken = [...document.querySelectorAll(OTHER_START)].some((e) => !e.closest('.Homecoming') && shown(e));
+  ours.forEach((b) => {
+    b.hidden = taken;
+    if (!taken) taken = shown(b);
+  });
+}
+
+export function StartButton(withIcon: boolean): Mithril.Children {
+  if (!canStart()) return null;
+  return (
+    <button
+      type="button"
+      className="Button Button--primary Homecoming-start"
+      onclick={startDiscussion}
+      oncreate={syncStartButtons}
+      onupdate={syncStartButtons}
+    >
+      {withIcon ? <Icon name="fas fa-pen" className="Button-icon" /> : null}
+      <span className="Button-label">{t('start_discussion')}</span>
+    </button>
+  );
 }
 
 export function showModal(name: 'LogInModal' | 'SignUpModal'): void {

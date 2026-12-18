@@ -236,6 +236,11 @@ html:not(#x-hi) .Homecoming a.Homecoming-tile {
     justify-content: center;
     white-space: nowrap;
   }
+
+  // Another start-discussion control is on the page (util.tsx syncStartButtons).
+  .Homecoming-start[hidden] {
+    display: none;
+  }
 }
 
 // Beside the tiles, the two buttons stack, so the row fits Flarum's content column.

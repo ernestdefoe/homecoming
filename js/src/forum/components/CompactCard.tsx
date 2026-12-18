@@ -5,22 +5,7 @@ import Icon from 'flarum/common/components/Icon';
 import Link from 'flarum/common/components/Link';
 import { dashboard } from '../store';
 import { Counts, LocateButton, PillBadge, shortPlace } from './Bits';
-import {
-  canStart,
-  climb,
-  condition,
-  count,
-  degrees,
-  greeting,
-  links,
-  pill,
-  startDiscussion,
-  statLabel,
-  statValue,
-  t,
-  tText,
-  weatherIcon,
-} from './util';
+import { climb, condition, count, degrees, greeting, links, pill, StartButton, statLabel, statValue, t, tText, weatherIcon } from './util';
 
 const R = 30;
 const C = 2 * Math.PI * R;
@@ -90,11 +75,7 @@ export default class CompactCard extends Component<{ host: string }> {
           </dl>
         ) : null}
         <div className="Homecoming-actions Homecoming-actions--compact">
-          {canStart() ? (
-            <button type="button" className="Button Button--primary" onclick={startDiscussion}>
-              {t('start_discussion')}
-            </button>
-          ) : null}
+          {StartButton(false)}
           <Link className="Button" href={links.newPosts()}>
             {t('new_posts')}
           </Link>
