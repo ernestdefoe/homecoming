@@ -77,7 +77,7 @@
 }
 
 .Homecoming-greeting > span:first-of-type {
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .Homecoming-greetingIcon {
@@ -185,8 +185,9 @@ html:not(#x-hi) .Homecoming a.Homecoming-tile {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 2px 0 2px 14px;
-  border-left: 1px solid var(--control-bg);
+  padding-block: 2px;
+  padding-inline: 14px 0;
+  border-inline-start: 1px solid var(--control-bg);
   color: var(--muted-color);
   text-decoration: none;
 
@@ -283,7 +284,7 @@ html:not(#x-hi) .Homecoming .Homecoming-heading {
 }
 
 .Homecoming-points {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 14px;
   font-weight: 700;
   color: var(--primary-color);
@@ -580,7 +581,7 @@ html:not(#x-hi) .Homecoming-settings .Homecoming-result {
   display: block;
   width: 100%;
   padding: 8px 4px;
-  text-align: left;
+  text-align: start;
   color: var(--link-color, var(--primary-color));
   white-space: normal;
 }
